@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Henry Brückner – Social Media Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+:root {
+  --bg: #F5F0E8;
+  --black: #3B2A14;
+  --mid: #6B4F30;
+  --light: #E0D5C0;
+  --red: #7A4A1E;
+  --white: #FDF9F3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--black);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--black);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s;
+  opacity: 0.4;
+}
+
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.8rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(245,240,232,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+nav.scrolled { border-bottom-color: var(--light); }
+
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  color: var(--black);
+}
+
+.logo span { color: var(--red); font-weight: 800; }
+
+.nav-links {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--black); }
+
+.nav-cta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--black);
+  padding: 0.65rem 1.5rem;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover { background: var(--red); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal { opacity: 1; transform: translateY(0); }
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-number {
+  position: absolute;
+  top: 50%;
+  right: 3rem;
+  transform: translateY(-50%);
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(18rem, 30vw, 32rem);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--light);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  animation: fadeUp 1.2s ease forwards;
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.hero-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 2rem;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.2rem, 7vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.6s;
+  opacity: 0;
+}
+
+.hero h1 em { font-style: normal; color: var(--red); }
+
+.hero-sub {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 3.5rem;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.8s;
+  opacity: 0;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mid);
+  max-width: 420px;
+}
+
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.scroll-line { width: 60px; height: 1px; background: var(--mid); }
+
+section {
+  padding: 8rem 4rem;
+  border-top: 1px solid var(--light);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 5rem;
+}
+
+.section-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--red);
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--mid);
+  margin-bottom: 1.5rem;
+}
+
+.about-text p strong { color: var(--black); font-weight: 500; }
+.about-stats { display: flex; flex-direction: column; gap: 0; }
+.stat-item { padding: 2.5rem 0; border-bottom: 1px solid var(--light); }
+.stat-item:first-child { border-top: 1px solid var(--light); }
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  color: var(--black);
+}
+
+.stat-num span { color: var(--red); }
+.stat-label { font-size: 0.85rem; color: var(--mid); letter-spacing: 0.05em; }
+
+#leistungen { background: var(--black); border-top-color: var(--black); }
+#leistungen .section-title { color: var(--white); }
+#leistungen .section-num { color: var(--red); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-top: 5rem;
+}
+
+.service-card {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover { background: rgba(255,255,255,0.04); }
+.service-card:hover::after { transform: scaleX(1); }
+.service-card:last-child { border-right: none; }
+
+.service-icon { width: 40px; height: 40px; margin-bottom: 2rem; opacity: 0.5; }
+
+.service-card h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.service-card p { font-size: 0.9rem; line-height: 1.75; color: rgba(253,249,243,0.55); }
+
+.service-tag {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(122,74,30,0.5);
+  padding: 0.3rem 0.8rem;
+}
+
+.portfolio-intro {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--mid);
+  max-width: 560px;
+  margin-bottom: 4rem;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.portfolio-item {
+  aspect-ratio: 4/5;
+  background: var(--light);
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+
+.portfolio-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, var(--light) 0%, #CEC3AD 100%);
+  transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover .portfolio-placeholder { transform: scale(1.03); }
+.portfolio-placeholder svg { opacity: 0.3; }
+
+.portfolio-placeholder span {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 2rem;
+  transition: opacity 0.4s ease;
+}
+
+.portfolio-item:hover .portfolio-overlay { opacity: 0.85; }
+
+.portfolio-overlay h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.portfolio-overlay p { font-size: 0.78rem; color: rgba(253,249,243,0.5); }
+.portfolio-note { margin-top: 2rem; font-size: 0.82rem; color: var(--mid); font-style: italic; }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: start;
+}
+
+.contact-left h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--black);
+}
+
+.contact-left p { font-size: 1rem; line-height: 1.8; color: var(--mid); margin-bottom: 3rem; }
+.contact-detail { display: flex; flex-direction: column; gap: 1rem; }
+
+.contact-detail a {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--mid);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: color 0.2s;
+}
+
+.contact-detail a:hover { color: var(--black); }
+
+.contact-detail a span {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  min-width: 80px;
+}
+
+.contact-form { display: flex; flex-direction: column; gap: 0; }
+
+.form-row {
+  position: relative;
+  border-bottom: 1px solid var(--light);
+  transition: border-color 0.3s;
+}
+
+.form-row:focus-within { border-bottom-color: var(--black); }
+
+.form-row label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 0.5rem;
+  padding-top: 2rem;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--black);
+  padding-bottom: 1.5rem;
+  resize: none;
+}
+
+.form-row textarea { min-height: 100px; }
+
+.form-submit {
+  margin-top: 3rem;
+  padding: 1.2rem 3rem;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+  align-self: flex-start;
+}
+
+.form-submit:hover { background: var(--red); }
+
+footer {
+  border-top: 1px solid var(--light);
+  padding: 2.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p { font-size: 0.78rem; color: var(--mid); }
+
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.footer-logo span { color: var(--red); }
+
+@media (max-width: 768px) {
+  nav { padding: 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.5rem 4rem; }
+  .hero-number { font-size: 40vw; right: -2rem; }
+  .hero h1 { font-size: clamp(2.5rem, 12vw, 5rem); }
+  .hero-sub { flex-direction: column; gap: 2rem; align-items: flex-start; }
+  section { padding: 5rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-item:first-child { grid-column: span 1; aspect-ratio: 4/3; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    <a href="#" class="logo">Henry Brückner <span>SMM</span></a>
+    <ul class="nav-links">
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+    </ul>
+    <a href="#kontakt" class="nav-cta">Kontakt</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-number">H</div>
+    <div class="hero-tag">Social Media Management · Motorsport</div>
+    <h1>Dein Auftritt.<br>Meine <em>Arbeit.</em></h1>
+    <div class="hero-sub">
+      <p class="hero-desc">Ich bin Henry – 19 Jahre alt und Social Media Manager für Rennfahrer. Ich baue deinen Instagram-Auftritt auf, damit du dich auf das Wesentliche konzentrierst: die Strecke.</p>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber-mich">
+    <div class="section-header reveal">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Über mich</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Ich bin Henry, 19 Jahre alt und <strong>Social Media Manager mit Fokus auf Motorsport</strong>. Was mich von anderen unterscheidet: Ich verstehe die Welt, in der du dich bewegst – die Leidenschaft fürs Fahren, den Druck, Sponsoren zu überzeugen, und die Zeit, die du auf und neben der Strecke investierst.</p>
+        <p>Während du fährst, baue ich deinen <strong>professionellen Instagram-Auftritt</strong> auf – strategisch, konsistent und so überzeugend, dass Sponsoren und Fans auf dich aufmerksam werden.</p>
+        <p>Kein Template, kein Copy-Paste. Jeder Fahrer bekommt eine <strong>individuelle Strategie</strong>, die zu seiner Persönlichkeit und seinen Zielen passt.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-item">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Fokus auf Motorsport-Nische</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">10<span>x</span></div>
+          <div class="stat-label">mehr Zeit für das Rennfahren</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1<span>x</span></div>
+          <div class="stat-label">Kostenfreies Erstgespräch ohne Verpflichtung</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leistungen">
+    <div class="section-header reveal">
+      <span class="section-num">02</span>
+      <h2 class="section-title" style="color:var(--white)">Was ich<br>für dich tue</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="4" width="32" height="32" rx="2" stroke="white" stroke-width="1.5"/>
+          <line x1="4" y1="14" x2="36" y2="14" stroke="white" stroke-width="1.5"/>
+          <line x1="12" y1="22" x2="28" y2="22" stroke="white" stroke-width="1.5"/>
+          <line x1="12" y1="28" x2="22" y2="28" stroke="white" stroke-width="1.5"/>
+        </svg>
+        <h3>Content-Strategie</h3>
+        <p>Ein klarer, langfristiger Plan – welche Inhalte wann und warum gepostet werden. Abgestimmt auf deine Ziele: Sponsoren gewinnen, Reichweite aufbauen, Fans binden.</p>
+        <span class="service-tag">Strategie</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="8" y="4" width="24" height="32" rx="2" stroke="white" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="6" stroke="white" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="2" fill="white"/>
+        </svg>
+        <h3>Content-Erstellung</h3>
+        <p>Reels, Posts und Stories, die deine Persönlichkeit zeigen und professionell wirken. Von der Idee über das Skript bis zur fertigen Umsetzung mit Canva und CapCut.</p>
+        <span class="service-tag">Produktion</span>
+      </div>
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="14" stroke="white" stroke-width="1.5"/>
+          <path d="M14 20 Q17 14 20 20 Q23 26 26 20" stroke="white" stroke-width="1.5" fill="none"/>
+          <circle cx="20" cy="20" r="2" fill="white"/>
+        </svg>
+        <h3>Community Management</h3>
+        <p>Tägliche Pflege deines Accounts: Kommentare beantworten, aktiv interagieren, Follower zu echten Fans machen. Du fährst – ich manage.</p>
+        <span class="service-tag">Betreuung</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-header reveal">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Portfolio</h2>
+    </div>
+    <p class="portfolio-intro reveal">Hier entsteht gerade etwas Großes. Beispiel-Content folgt in Kürze – melde dich jetzt und sei einer meiner Kunden.</p>
+    <div class="portfolio-grid reveal">
+      <div class="portfolio-item">
+        <div class="portfolio-placeholder">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="#3B2A14" stroke-width="1.5"/><circle cx="24" cy="22" r="7" stroke="#3B2A14" stroke-width="1.5"/><path d="M10 42 Q24 30 38 42" stroke="#3B2A14" stroke-width="1.5" fill="none"/></svg>
+          <span>Reel-Beispiel · Coming soon</span>
+        </div>
+        <div class="portfolio-overlay">
+          <h4>Rennfahrer Reel</h4>
+          <p>Instagram · Content-Erstellung</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-placeholder">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="#3B2A14" stroke-width="1.5"/><line x1="6" y1="18" x2="42" y2="18" stroke="#3B2A14" stroke-width="1.5"/><line x1="16" y1="6" x2="16" y2="42" stroke="#3B2A14" stroke-width="1.5"/></svg>
+          <span>Feed-Design · Coming soon</span>
+        </div>
+        <div class="portfolio-overlay">
+          <h4>Feed-Strategie</h4>
+          <p>Instagram · Ästhetik & Konsistenz</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-placeholder">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="#3B2A14" stroke-width="1.5"/><path d="M18 24 L22 28 L30 20" stroke="#3B2A14" stroke-width="1.5" fill="none"/></svg>
+          <span>Case Study · Coming soon</span>
+        </div>
+        <div class="portfolio-overlay">
+          <h4>Wachstums-Case</h4>
+          <p>Instagram · Ergebnisse & Growth</p>
+        </div>
+      </div>
+    </div>
+    <p class="portfolio-note reveal">* Portfolio wird kontinuierlich mit realen Kundenprojekten befüllt.</p>
+  </section>
+
+  <section id="kontakt">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="section-header" style="margin-bottom: 2rem">
+          <span class="section-num">04</span>
+        </div>
+        <h2>Lass uns<br>sprechen.</h2>
+        <p>Du willst deinen Instagram-Auftritt auf das nächste Level bringen? Schreib mir – das erste Gespräch ist kostenlos und unverbindlich.</p>
+        <div class="contact-detail">
+          <a href="mailto:henrybrueckner.media@gmail.com">
+            <span>E-Mail</span>
+            henrybrueckner.media@gmail.com
+          </a>
+          <a href="https://instagram.com/henrybrueckner_media" target="_blank">
+            <span>Instagram</span>
+            @henrybrueckner_media
+          </a>
+        </div>
+      </div>
+      <form class="contact-form reveal" action="https://formspree.io/f/mgolgblv" method="POST">
+        <div class="form-row">
+          <label for="name">Dein Name</label>
+          <input type="text" id="name" name="name" placeholder="Max Mustermann" required>
+        </div>
+        <div class="form-row">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" placeholder="max@beispiel.de" required>
+        </div>
+        <div class="form-row">
+          <label for="instagram">Dein Instagram-Handle</label>
+          <input type="text" id="instagram" name="instagram" placeholder="@dein_handle">
+        </div>
+        <div class="form-row">
+          <label for="message">Kurze Nachricht</label>
+          <textarea id="message" name="message" placeholder="Was sind deine Ziele auf Instagram?" rows="4"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Nachricht senden →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Henry Brückner <span>SMM</span></div>
+    <p>Social Media Management für Rennfahrer</p>
+    <p>© 2026 Henry Brückner</p>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+
+</body>
+</html>
